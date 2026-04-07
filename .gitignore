@@ -1,0 +1,12 @@
+# Ignorar todo en el directorio de usuario
+/*
+
+# Permitir este mismo archivo
+!.gitignore
+
+# Permitir solo la carpeta del proyecto
+!/OneDrive - INTERCONEXION ELECTRICA S.A. E.S.P/
+
+# Ignorar todo dentro de OneDrive excepto el proyecto
+/OneDrive - INTERCONEXION ELECTRICA S.A. E.S.P/*
+!/OneDrive - INTERCONEXION ELECTRICA S.A. E.S.P/proyecto_ft_rag/

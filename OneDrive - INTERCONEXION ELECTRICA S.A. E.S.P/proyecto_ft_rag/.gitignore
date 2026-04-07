@@ -1,0 +1,13 @@
+# Entorno virtual de Python
+.venv/
+
+# Configuración local de Claude Code
+.claude/
+
+# Estado en tiempo de ejecución (contiene IDs de OpenAI)
+openai_pipeline_state.json
+
+# Caché de Python
+__pycache__/
+*.pyc
+*.pyo

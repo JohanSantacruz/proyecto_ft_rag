@@ -1,0 +1,965 @@
+[
+  {
+    "id": "P001",
+    "seccion": "sin_clasificar",
+    "categoria": "ENCABEZADO",
+    "subcategoria": "intro_transportador",
+    "trigger": "SIEMPRE — primer párrafo del concepto",
+    "plantilla": "ISA INTERCOLOMBIA como Transportador responsable de la subestación {subestacion} {kv} kV (para la cual presentaron estudios eléctricos y de viabilidad física), tiene los siguientes comentarios a los análisis y las conclusiones del estudio de conexión basado en evidencias previas que se conocen de la subestación de conexión, del área de influencia del proyecto y de análisis eléctricos propios realizados con información actualizada.",
+    "variables": [
+      "subestacion",
+      "kv"
+    ],
+    "datos_fuente": "Nombre de la subestación de conexión y nivel de tensión",
+    "frecuencia_historica": 350,
+    "notas": "",
+    "variantes": [
+      "ISA INTERCOLOMBIA como Transportador responsable de las subestaciones {se_alt1} {kv1} kV y {se_alt2} {kv2} kV...",
+      "ISA TRANSELCA como Transportador responsable de la subestación {subestacion} {kv} kV...",
+      "TRANSELCA como Transportador responsable de la subestación {subestacion} {kv} kV..."
+    ]
+  },
+  {
+    "id": "P002",
+    "seccion": "sin_clasificar",
+    "categoria": "ENCABEZADO",
+    "subcategoria": "resumen_estudio",
+    "trigger": "SIEMPRE — resumen del estudio antes de los comentarios",
+    "plantilla": "El estudio de conexión del {tipo_proyecto} {nombre_proyecto} de {potencia} MW, basado en análisis para dos alternativas de conexión, una a la subestación {se_alt1} {kv1} kV (Alternativa 1) y otra a la subestación {se_alt2} {kv2} kV (Alternativa 2) y con horizonte de análisis {ano_inicio} - {ano_fin}, concluye y recomienda la asignación de capacidad de transporte a la subestación {se_recomendada} {kv_rec} kV, a partir de {mes_fpo} de {ano_fpo}.",
+    "variables": [
+      "tipo_proyecto",
+      "nombre_proyecto",
+      "potencia",
+      "se_alt1",
+      "kv1",
+      "se_alt2",
+      "kv2",
+      "ano_inicio",
+      "ano_fin",
+      "se_recomendada",
+      "kv_rec",
+      "mes_fpo",
+      "ano_fpo"
+    ],
+    "datos_fuente": "Datos extraídos del estudio de conexión (portada, numeral 1 y conclusiones)",
+    "frecuencia_historica": 300,
+    "notas": ""
+  },
+  {
+    "id": "P003",
+    "seccion": "sin_clasificar",
+    "categoria": "ENCABEZADO",
+    "subcategoria": "concepto_viabilidad_electrica",
+    "trigger": "SIEMPRE — marca de sección",
+    "plantilla": "CONCEPTO DE VIABILIDAD ELÉCTRICA",
+    "variables": [],
+    "datos_fuente": "Texto fijo",
+    "frecuencia_historica": 50,
+    "notas": ""
+  },
+  {
+    "id": "P004",
+    "seccion": "sin_clasificar",
+    "categoria": "ENCABEZADO",
+    "subcategoria": "concepto_viabilidad_fisica",
+    "trigger": "SIEMPRE — marca de sección",
+    "plantilla": "CONCEPTO DE DISPONIBILIDAD FÍSICA",
+    "variables": [],
+    "datos_fuente": "Texto fijo",
+    "frecuencia_historica": 28,
+    "notas": ""
+  },
+  {
+    "id": "P005",
+    "seccion": "sin_clasificar",
+    "categoria": "ENCABEZADO",
+    "subcategoria": "aceptacion_ventanilla",
+    "trigger": "SIEMPRE — aclaración procedimiento ventanilla única",
+    "plantilla": "En lo referente a la etapa \"Comentarios del Transportador\" del procedimiento, se entiende que la pregunta \"¿Acepta Solicitud?\" que se encuentra en el apartado \"Evaluación de Solicitud\" de la Ventanilla Única, se refiere a la aceptación de la responsabilidad de pronunciamiento por parte del Transportador para la subestación de su propiedad en calidad de punto de conexión y en ningún caso se refiere a la aceptación de la conexión del Proyecto al Sistema.",
+    "variables": [],
+    "datos_fuente": "Texto fijo",
+    "frecuencia_historica": 24,
+    "notas": ""
+  },
+  {
+    "id": "P006",
+    "seccion": "1.1",
+    "categoria": "INTRO",
+    "subcategoria": "conforme_047",
+    "trigger": "SIEMPRE — primer comentario 1.1, cuando aplica Circular 047",
+    "plantilla": "El estudio entregado por el promotor, a través de análisis de estado estacionario, de cortocircuito y de estabilidad, en general está acorde con la información requerida según la Circular CREG 047 de 2023. Sin embargo, se tienen los siguientes comentarios:",
+    "variables": [],
+    "datos_fuente": "Texto fijo. Usar cuando el estudio fue presentado bajo Circular CREG 047 de 2023.",
+    "frecuencia_historica": 658,
+    "notas": "",
+    "variantes": [
+      "...según la Circular CREG 010 de 2022. Sin embargo, se tienen los siguientes comentarios:",
+      "...según la Circular CREG 047 de 2023 para soportar la conexión de {potencia} MW de demanda..."
+    ]
+  },
+  {
+    "id": "P007",
+    "seccion": "1.1",
+    "categoria": "INTRO",
+    "subcategoria": "conforme_010",
+    "trigger": "SIEMPRE — primer comentario 1.1, cuando aplica Circular 010",
+    "plantilla": "El estudio entregado por el promotor, a través de análisis de estado estacionario, de cortocircuito y de estabilidad, en general está acorde con la información requerida según la Circular CREG 010 de 2022. Sin embargo, se tienen los siguientes comentarios:",
+    "variables": [],
+    "datos_fuente": "Texto fijo. Usar cuando el estudio fue presentado bajo Circular CREG 010 de 2022.",
+    "frecuencia_historica": 376,
+    "notas": ""
+  },
+  {
+    "id": "P008",
+    "seccion": "1.1",
+    "categoria": "PARAMETROS",
+    "subcategoria": "nivel_tension_incorrecto",
+    "trigger": "Cuando el estudio usa un nivel de tensión diferente al de PARATEC para la subestación de conexión",
+    "plantilla": "En el estudio de conexión se indica como Alternativa {num_alt} la subestación {nombre_estudio} {kv_estudio} kV, se precisa que el nivel de tensión de la subestación es {kv_correcto} kV.",
+    "variables": [
+      "num_alt",
+      "nombre_estudio",
+      "kv_estudio",
+      "kv_correcto"
+    ],
+    "datos_fuente": "subestaciones.jsonl → comparar nivel_kv del PARATEC vs lo que dice el estudio",
+    "frecuencia_historica": 266,
+    "notas": "Las SE más frecuentemente mal nombradas: Chinú (230 no 220), San Felipe (230 no 220), La Virginia (230 no 220), Purnio (230 no 220), Primavera (230 no 220). Cuestecitas 500 kV se llama Nueva Cuestecitas.",
+    "variantes": [
+      "Se precisa que la subestación {nombre} tiene un nivel de tensión de {kv_correcto} kV y no {kv_estudio} kV como se considera en el estudio de conexión.",
+      "En el documento se hace referencia a la subestación {nombre} {kv_estudio} kV; se precisa que el nivel de tensión de la subestación es {kv_correcto} kV.",
+      "Se precisa que las subestaciones {nombre1} y {nombre2} tienen un nivel de tensión de {kv_correcto} kV y no {kv_estudio} kV como se considera en el estudio de conexión."
+    ],
+    "ejemplos": [
+      {
+        "nombre_estudio": "Chinú",
+        "kv_estudio": "220",
+        "kv_correcto": "230"
+      },
+      {
+        "nombre_estudio": "San Felipe",
+        "kv_estudio": "220",
+        "kv_correcto": "230"
+      },
+      {
+        "nombre_estudio": "La Virginia",
+        "kv_estudio": "220",
+        "kv_correcto": "230"
+      },
+      {
+        "nombre_estudio": "Purnio",
+        "kv_estudio": "220",
+        "kv_correcto": "230"
+      },
+      {
+        "nombre_estudio": "Primavera",
+        "kv_estudio": "220",
+        "kv_correcto": "230"
+      },
+      {
+        "nombre_estudio": "Jamondino",
+        "kv_estudio": "220",
+        "kv_correcto": "230"
+      },
+      {
+        "nombre_estudio": "Termocol",
+        "kv_estudio": "230",
+        "kv_correcto": "220"
+      },
+      {
+        "nombre_estudio": "La Reforma",
+        "kv_estudio": "220",
+        "kv_correcto": "230"
+      },
+      {
+        "nombre_estudio": "Cuestecitas 500",
+        "kv_estudio": "Cuestecitas",
+        "kv_correcto": "Nueva Cuestecitas"
+      }
+    ]
+  },
+  {
+    "id": "P009",
+    "seccion": "1.1",
+    "categoria": "CORTOCIRCUITO",
+    "subcategoria": "metricas_faltantes",
+    "trigger": "Cuando el estudio no incluye alguna de las tres métricas SCR, CSCR o WSCR",
+    "plantilla": "Para los cálculos de relación de cortocircuito, incluyen resultados de {metricas_presentes}, más no de las métricas {metricas_faltantes}, las cuales son relevantes de conocer {contexto}.",
+    "variables": [
+      "metricas_presentes",
+      "metricas_faltantes",
+      "contexto"
+    ],
+    "datos_fuente": "Extraer del estudio qué métricas presenta (sección de cortocircuito). Las 3 métricas requeridas son SCR, CSCR y WSCR.",
+    "frecuencia_historica": 788,
+    "notas": "Variante depende de cuáles métricas el estudio sí incluye. SCR=para propia planta, CSCR=para múltiples proyectos, WSCR=para punto eléctrico con múltiples FERNC.",
+    "variantes": [
+      "...incluyen resultados de SCR, más no de las métricas CSCR y WSCR, las cuales son relevantes de conocer en puntos de conexión con múltiples proyectos de generación solares y eólicas o eléctricamente cercanos.",
+      "...incluyen resultados de CSCR, más no de las métricas SCR y WSCR, las cuales son relevantes de conocer para la propia planta y en puntos de conexión...",
+      "...incluyen resultados de WSCR, más no de las métricas SCR y CSCR, las cuales son relevantes de conocer para la propia planta y para puntos de conexión...",
+      "...incluyen resultados de SCR y WSCR, más no del CSCR, para puntos de conexión con múltiples proyectos...",
+      "...incluyen resultados de CSCR y WSCR, más no los del SCR, el cual es relevante calcular para la propia planta.",
+      "...solo incluyen resultados de SCR más no de las métricas CSCR y WSCR...",
+      "...solo incluyen resultados de CSCR, más no los de SCR ni WSCR...",
+      "...solo se incluyen resultados de una de las métricas..."
+    ]
+  },
+  {
+    "id": "P010",
+    "seccion": "1.1",
+    "categoria": "CORTOCIRCUITO",
+    "subcategoria": "validar_capacidad_cc",
+    "trigger": "Cuando la capacidad de cortocircuito usada en el estudio no coincide con la del Repositorio de Transportadores o PARATEC",
+    "plantilla": "Se requiere validar la capacidad de cortocircuito de la subestación {nombre_se} {kv} kV ya que se consideran de {cap_estudio} kA y en la información reportada en el Repositorio de Transportadores de la UPME se indica una capacidad de {cap_real} kA; el cortocircuito calculado incluyendo el aporte del Proyecto {resultado_comparacion}.",
+    "variables": [
+      "nombre_se",
+      "kv",
+      "cap_estudio",
+      "cap_real",
+      "resultado_comparacion"
+    ],
+    "datos_fuente": "cortocircuitos.jsonl (tipo=parametros) → capacidad_ka vs lo reportado en el estudio",
+    "frecuencia_historica": 566,
+    "notas": "",
+    "variantes": [
+      "Las capacidades de cortocircuito consideradas para las subestaciones {se1} {kv1} kV y {se2} {kv2} kV fue de {cap1} kA y {cap2} kA, respectivamente. Es relevante tener en cuenta que la capacidad de estas subestaciones es de {cap_real1} kA y {cap_real2} kA, respectivamente.",
+      "Se requiere validar la capacidad de la línea {nombre_linea} ya que en el estudio se considera de {cap_estudio} A y en la información reportada en el Repositorio de Transportadores de la UPME se indica una capacidad de {cap_real} A."
+    ],
+    "ejemplos": [
+      {
+        "nombre_se": "La Loma",
+        "kv": "110",
+        "cap_estudio": "40",
+        "cap_real": "25"
+      },
+      {
+        "nombre_se": "El Bosque",
+        "kv": "66",
+        "cap_estudio": "31.5",
+        "cap_real": "40"
+      },
+      {
+        "nombre_se": "Cartagena",
+        "kv": "220",
+        "cap_estudio": "40",
+        "cap_real": "31.5"
+      },
+      {
+        "nombre_se": "Ternera",
+        "kv": "220",
+        "cap_estudio": "40",
+        "cap_real": "31.5"
+      }
+    ]
+  },
+  {
+    "id": "P011",
+    "seccion": "1.1",
+    "categoria": "ECONOMICO",
+    "subcategoria": "uc_configuracion_incorrecta",
+    "trigger": "Cuando la UC usada en el estudio no corresponde a la configuración real de la subestación según PARATEC",
+    "plantilla": "Para estimar los costos de inversión de la conexión del proyecto {contexto_alternativa}, consideran la Unidad Constructiva (UC) {uc_estudio} asociada a la bahía de {tipo_bahia}, que corresponde a una subestación tipo {config_estudio}. Se precisa que la subestación {nombre_se} {kv} kV tiene configuración {config_real}.",
+    "variables": [
+      "contexto_alternativa",
+      "uc_estudio",
+      "tipo_bahia",
+      "config_estudio",
+      "nombre_se",
+      "kv",
+      "config_real"
+    ],
+    "datos_fuente": "subestaciones.jsonl → configuracion vs UC mencionada en el estudio",
+    "frecuencia_historica": 280,
+    "notas": "Mapeo UC → configuración: SE201=BS, SE203=BPT, SE205=IM, SE207=DBT, SE211=IM, SE215=EDB, SE501=BS, SE503=IM, SE505=DBT",
+    "variantes": [
+      "En la valoración económica, consideran para la conexión del Proyecto una unidad constructiva (UC) {uc_estudio} que corresponde a una bahía de línea para una subestación con configuración {config_estudio}, se precisa que {nombre_se} {kv} kV tiene configuración {config_real}.",
+      "En la valoración económica para la Alternativa {n}, consideran para la conexión del Proyecto una unidad constructiva (UC) {uc_estudio} que corresponde a una bahía de {tipo_bahia} para una subestación con configuración {config_estudio}, se precisa que {nombre_se} {kv} kV tienen configuración {config_real}."
+    ],
+    "ejemplos": [
+      {
+        "uc_estudio": "SE203",
+        "config_estudio": "BPT",
+        "nombre_se": "Purnio",
+        "kv": "230",
+        "config_real": "Doble Barra más Transferencia (DBT)"
+      },
+      {
+        "uc_estudio": "SE207",
+        "config_estudio": "DBT",
+        "nombre_se": "Copey",
+        "kv": "220",
+        "config_real": "Barra Principal y Transferencia (BPT)"
+      },
+      {
+        "uc_estudio": "SE211",
+        "config_estudio": "IM",
+        "nombre_se": "Termoflores",
+        "kv": "220",
+        "config_real": "Doble Barra más Transferencia (DBT)"
+      },
+      {
+        "uc_estudio": "SE503",
+        "config_estudio": "IM",
+        "nombre_se": "El Copey",
+        "kv": "500",
+        "config_real": "Doble Barra más seccionador de Transferencia"
+      }
+    ]
+  },
+  {
+    "id": "P012",
+    "seccion": "1.1",
+    "categoria": "PERDIDAS",
+    "subcategoria": "sin_transformadores",
+    "trigger": "Cuando el estudio calcula pérdidas solo en líneas y no incluye transformadores del SIN",
+    "plantilla": "Referente a las pérdidas técnicas, según la formulación presentada en el numeral {numeral}, se calculan en líneas del área, en cada uno de los años del horizonte, se presentan en energía y potencia para el STN, STR y SDL, mas no se evidencia que consideren las pérdidas en los transformadores del SIN.",
+    "variables": [
+      "numeral"
+    ],
+    "datos_fuente": "Verificar en la sección de pérdidas del estudio si incluyen pérdidas en transformadores",
+    "frecuencia_historica": 174,
+    "notas": ""
+  },
+  {
+    "id": "P013",
+    "seccion": "1.1",
+    "categoria": "PERDIDAS",
+    "subcategoria": "no_desagregadas",
+    "trigger": "Cuando las pérdidas no se presentan desagregadas para STN, STR y SDL como exige la Circular",
+    "plantilla": "Si bien en el estudio las pérdidas técnicas se calculan para el STN, en unidades de potencia [MW] y energía [MWh], la Circular CREG {circular} de {ano_circular} indica que las pérdidas técnicas del sistema se deben presentar desagregadas para el STN, STR y SDL{complemento_or}.",
+    "variables": [
+      "circular",
+      "ano_circular",
+      "complemento_or"
+    ],
+    "datos_fuente": "Verificar si las pérdidas están desagregadas por STN/STR/SDL",
+    "frecuencia_historica": 52,
+    "notas": "",
+    "variantes": [
+      "...la Circular CREG 047 de 2023 indica que las pérdidas técnicas del sistema se deben presentar desagregadas para el STN, STR y SDL.",
+      "...la Circular CREG 047 de 2023 indica que las pérdidas se deben calcular también para el STR y SDL.",
+      "...la Circular CREG 047 de 2023 indica que las pérdidas técnicas del sistema se deben presentar desagregadas para el STN, STR y SDL del OR responsable del punto de conexión."
+    ]
+  },
+  {
+    "id": "P014",
+    "seccion": "1.1",
+    "categoria": "PERDIDAS",
+    "subcategoria": "solar_noche_energizada",
+    "trigger": "Cuando el estudio de proyecto solar indica que la conexión queda energizada en vacío durante la noche",
+    "plantilla": "En el cálculo de pérdidas se indica: \"En los periodos horarios en los cuales no hay radiación solar, se considera nula la generación del Proyecto, dejando energizado el barraje de conexión del parque solar\". Esta condición de tener la línea de conexión y subestación del Proyecto energizada en vacío genera pérdidas adicionales que deben ser cuantificadas.",
+    "variables": [],
+    "datos_fuente": "Detectar si el estudio menciona conexión energizada en vacío durante horas sin radiación",
+    "frecuencia_historica": 44,
+    "notas": ""
+  },
+  {
+    "id": "P015",
+    "seccion": "1.1",
+    "categoria": "PARAMETROS",
+    "subcategoria": "modelo_conexion_generador",
+    "trigger": "Cuando se describe el modelo de conexión del generador para verificar parámetros",
+    "plantilla": "La conexión del generador se considera para la Alternativa {num_alt} mediante una línea de {longitud} km a {kv_linea} kV y un transformador {kv_alta}/{kv_baja} kV de {mva} MVA impedancia de {impedancia}% y grupo de conexión {grupo}. {observacion}",
+    "variables": [
+      "num_alt",
+      "longitud",
+      "kv_linea",
+      "kv_alta",
+      "kv_baja",
+      "mva",
+      "impedancia",
+      "grupo",
+      "observacion"
+    ],
+    "datos_fuente": "Extraer del estudio los parámetros de conexión. Comparar con PARATEC transformadores y líneas para validar coherencia.",
+    "frecuencia_historica": 478,
+    "notas": "La observación puede incluir: 'Es relevante verificar si la conexión real del proyecto considerará un solo transformador o si se trata de un modelo simplificado' o advertencias sobre impedancia y grupo de conexión."
+  },
+  {
+    "id": "P016",
+    "seccion": "1.1",
+    "categoria": "CORTOCIRCUITO",
+    "subcategoria": "capacidad_superada_desde_base",
+    "trigger": "Cuando el estudio evidencia que la capacidad de cortocircuito ya se supera desde el caso base (sin proyecto)",
+    "plantilla": "Respecto a los resultados de cortocircuito, desde el caso sin proyecto la capacidad de interrupción de las subestaciones {lista_se} es superada por las corrientes de cortocircuito calculadas. Se resalta que el proyecto bajo {alternativa} tiene un aporte {magnitud_aporte}.",
+    "variables": [
+      "lista_se",
+      "alternativa",
+      "magnitud_aporte"
+    ],
+    "datos_fuente": "cortocircuitos.jsonl → comparar calculados vs capacidad para cada SE del área de influencia",
+    "frecuencia_historica": 398,
+    "notas": ""
+  },
+  {
+    "id": "P017",
+    "seccion": "1.1",
+    "categoria": "ESTABILIDAD",
+    "subcategoria": "tcdf",
+    "trigger": "Cuando el estudio reporta el tiempo crítico de despeje de fallas",
+    "plantilla": "A través de simulaciones de estabilidad transitoria encuentran que el tiempo crítico de despeje de fallas (TCDF) para las unidades síncronas en la vecindad del Proyecto es del orden de {tcdf} ms para la {alternativa}. En todo caso, se debe asegurar que el TCDF sea superior a los tiempos normales de operación de las protecciones del STN.",
+    "variables": [
+      "tcdf",
+      "alternativa"
+    ],
+    "datos_fuente": "Extraer del estudio el valor de TCDF reportado",
+    "frecuencia_historica": 196,
+    "notas": ""
+  },
+  {
+    "id": "P018",
+    "seccion": "1.1",
+    "categoria": "ESTABILIDAD",
+    "subcategoria": "no_evidencia_estabilidad_tension",
+    "trigger": "Cuando el estudio no incluye simulaciones de estabilidad de tensión",
+    "plantilla": "No se evidenciaron simulaciones de estabilidad de tensión, bajo un despacho de baja potencia de cortocircuito en el punto de conexión, que permita comprobar que ante fallas en cualquier extremo de las líneas conectadas a la subestación de conexión, el hueco de tensión ocasionado es soportado por la planta FERNC conforme a los requerimientos de la Resolución CREG 060 de 2019 (curvas LVRT/HVRT).",
+    "variables": [],
+    "datos_fuente": "Verificar si el estudio incluye análisis de estabilidad de tensión con despacho de baja potencia de cortocircuito",
+    "frecuencia_historica": 48,
+    "notas": ""
+  },
+  {
+    "id": "P019",
+    "seccion": "1.1",
+    "categoria": "ESTABILIDAD",
+    "subcategoria": "no_evidencia_estabilidad_frecuencia",
+    "trigger": "Cuando el estudio no incluye simulaciones de estabilidad de frecuencia con baja inercia",
+    "plantilla": "En el estudio se realizaron simulaciones de estabilidad para falla en la conexión, mas no se evidencia que sean simulaciones de estabilidad de frecuencia bajo un despacho de baja inercia en el sistema, que permita comprobar que ante el rechazo de la generación del Proyecto la máxima excursión de frecuencia no supere los límites operativos.",
+    "variables": [],
+    "datos_fuente": "Verificar si el estudio incluye análisis de estabilidad de frecuencia con despacho de baja inercia",
+    "frecuencia_historica": 22,
+    "notas": ""
+  },
+  {
+    "id": "P020",
+    "seccion": "1.1",
+    "categoria": "ESTABILIDAD",
+    "subcategoria": "modelo_control_pid",
+    "trigger": "Cuando el estudio usa un modelo PID simplificado para el gobernador y AVR",
+    "plantilla": "En el Informe Final, numeral {numeral} se indica: \"El control de carga frecuencia primario modelado a través de un gobernador y regulador de tensión AVR. Estos fueron modelados mediante un sistema PID simplificado\". Se recomienda utilizar modelos de control validados por el fabricante del inversor.",
+    "variables": [
+      "numeral"
+    ],
+    "datos_fuente": "Buscar en el estudio mención de modelo PID simplificado para gobernador/AVR",
+    "frecuencia_historica": 22,
+    "notas": ""
+  },
+  {
+    "id": "P021",
+    "seccion": "1.1",
+    "categoria": "ESTADO_ESTACIONARIO",
+    "subcategoria": "escenarios_imprecisos",
+    "trigger": "Cuando no es posible precisar los escenarios de generación analizados en el estudio",
+    "plantilla": "En relación con los escenarios de generación, no es posible precisar los que fueron analizados, si se tiene en cuenta que en el numeral {numeral} del informe general, se indica que se realizaron {n_escenarios} escenarios de despacho. Cabe resaltar que pueden existir otros escenarios de combinación de generación térmica, hidráulica, solar y eólica, en los cuales se puedan presentar condiciones de mayor exigencia del SIN en la zona de influencia del Proyecto.",
+    "variables": [
+      "numeral",
+      "n_escenarios"
+    ],
+    "datos_fuente": "Verificar si el estudio describe claramente los escenarios de despacho analizados",
+    "frecuencia_historica": 464,
+    "notas": ""
+  },
+  {
+    "id": "P022",
+    "seccion": "1.1",
+    "categoria": "ESTADO_ESTACIONARIO",
+    "subcategoria": "contingencias_faltantes",
+    "trigger": "Cuando el estudio no analiza contingencias críticas conocidas del área",
+    "plantilla": "En estado estacionario se evaluaron {n_contingencias} contingencias entre las cuales no se analizan algunas que resultan críticas para la conexión del Proyecto, como son eventos N-1 de {contingencias_faltantes}, que pueden conllevar bajo ciertos escenarios a restricciones de red.",
+    "variables": [
+      "n_contingencias",
+      "contingencias_faltantes"
+    ],
+    "datos_fuente": "restricciones.jsonl → identificar contingencias críticas del área que el estudio debió incluir. Comparar lista de contingencias del estudio vs las restricciones conocidas del IPOEMP.",
+    "frecuencia_historica": 150,
+    "notas": ""
+  },
+  {
+    "id": "P023",
+    "seccion": "1.1",
+    "categoria": "ESTADO_ESTACIONARIO",
+    "subcategoria": "segundo_trafo_cerromatoso",
+    "trigger": "Cuando el estudio considera un segundo transformador Cerromatoso 500/230 kV como refuerzo",
+    "plantilla": "En el estudio de conexión consideran un segundo transformador Cerromatoso 500/230 kV para mitigar restricciones y garantizar condiciones adecuadas de operación; en caso de ser requerido este refuerzo de red para la conexión de generación en {subestacion} {kv} kV, el proyecto entraría en el grupo de solicitudes que requieren un proyecto de red y el transportador se debe pronunciar al respecto.",
+    "variables": [
+      "subestacion",
+      "kv"
+    ],
+    "datos_fuente": "Detectar si el estudio menciona un segundo transformador Cerromatoso como solución",
+    "frecuencia_historica": 36,
+    "notas": ""
+  },
+  {
+    "id": "P024",
+    "seccion": "1.1",
+    "categoria": "SOFTWARE",
+    "subcategoria": "spard_ems",
+    "trigger": "Cuando el estudio fue realizado con SPARD EMS en vez de DIgSILENT PowerFactory",
+    "plantilla": "Los análisis del estudio de conexión se realizaron con el software SPARD® EMS. De acuerdo con la descripción del estudio y los unifilares que presenta se observa el modelo de red a nivel de STN con equivalentes de carga y generación en sus barras, mas no se evidencian los dispositivos FACTS y SSSC que son relevantes para la operación del sistema.",
+    "variables": [],
+    "datos_fuente": "Detectar qué software usó el consultor (buscar 'SPARD' o 'DIgSILENT' en el informe)",
+    "frecuencia_historica": 20,
+    "notas": ""
+  },
+  {
+    "id": "P025",
+    "seccion": "1.1",
+    "categoria": "HEADER",
+    "subcategoria": "analisis_transelca",
+    "trigger": "Cuando el concepto incluye análisis de TRANSELCA (subestaciones de TRANSELCA)",
+    "plantilla": "Análisis realizados por TRANSELCA",
+    "variables": [],
+    "datos_fuente": "Texto fijo — separador cuando el concepto incluye análisis de TRANSELCA",
+    "frecuencia_historica": 72,
+    "notas": ""
+  },
+  {
+    "id": "P026",
+    "seccion": "1.2",
+    "categoria": "METODOLOGIA",
+    "subcategoria": "cc_maximo_isa",
+    "trigger": "SIEMPRE — aclaración metodológica de cálculos propios de cortocircuito",
+    "plantilla": "Los cálculos propios de cortocircuito máximo teórico se realizan considerando en línea todo el parque de generación instalado en el SIN, una tensión prefalla de 1.1 p.u. y un aporte máximo al cortocircuito de las FERNC igual a 1.2 veces la corriente nominal. Se realiza el cálculo a través de dos métodos: Norma IEC 60909 2016 y método completo del DIgSILENT Power Factory.",
+    "variables": [],
+    "datos_fuente": "Texto fijo — siempre se incluye en la sección 1.2",
+    "frecuencia_historica": 636,
+    "notas": "",
+    "variantes": [
+      "...de las FNCER igual a 1.20 veces la corriente nominal...",
+      "...de las FERNC igual a 1,2 veces la corriente nominal..."
+    ]
+  },
+  {
+    "id": "P027",
+    "seccion": "1.2",
+    "categoria": "METODOLOGIA",
+    "subcategoria": "scr_minimo_isa",
+    "trigger": "SIEMPRE — aclaración metodológica de cálculos de métricas SCR/CSCR/WSCR",
+    "plantilla": "Los cálculos de mínima relación de cortocircuito (SCR, CSCR y WSCR) se realizan a través del cálculo de cortocircuitos trifásicos con una tensión prefalla de 1 p.u. y sin considerar aporte al cortocircuito por parte de las plantas eólicas y solares fotovoltaicas, tal y como lo especifica la metodología expuesta en la norma IEC 60909 2016.",
+    "variables": [],
+    "datos_fuente": "Texto fijo — siempre se incluye en la sección 1.2",
+    "frecuencia_historica": 558,
+    "notas": "",
+    "variantes": [
+      "...a través del cortocircuito trifásico con una tensión prefalla de 1.00 p.u., sin considerar aporte..., acorde con lo definido en la norma IEC 60909 2016."
+    ]
+  },
+  {
+    "id": "P028",
+    "seccion": "1.2",
+    "categoria": "METODOLOGIA",
+    "subcategoria": "capacidades_otros_agentes",
+    "trigger": "SIEMPRE — fuente de capacidades de otros agentes",
+    "plantilla": "Las capacidades de cortocircuito de las subestaciones de otros agentes se consideran en primera instancia, acorde a lo reportado en el Repositorio Transportadores de la UPME o en caso de no encontrarse, se considera la de los reportes de cortocircuito por subárea de la Circular UPME 023 de 2023.",
+    "variables": [],
+    "datos_fuente": "Texto fijo — siempre se incluye",
+    "frecuencia_historica": 498,
+    "notas": ""
+  },
+  {
+    "id": "P029",
+    "seccion": "1.2",
+    "categoria": "METODOLOGIA",
+    "subcategoria": "modelo_generico_fernc",
+    "trigger": "SIEMPRE — aclaración sobre modelo genérico usado para FERNC",
+    "plantilla": "Se considera un modelo genérico para los generadores eólicos y solares fotovoltaicos y su respectiva conexión (transformación de conexión) con el que viene el modelo eléctrico publicado por XM. Este modelo se considera incluso para el {tipo_proyecto} {nombre_proyecto} de {potencia} MW.",
+    "variables": [
+      "tipo_proyecto",
+      "nombre_proyecto",
+      "potencia"
+    ],
+    "datos_fuente": "Datos del proyecto",
+    "frecuencia_historica": 136,
+    "notas": ""
+  },
+  {
+    "id": "P030",
+    "seccion": "1.2",
+    "categoria": "CORTOCIRCUITO",
+    "subcategoria": "se_superan_capacidad",
+    "trigger": "Cuando ISA encuentra subestaciones que superan la capacidad de diseño en cálculos propios",
+    "plantilla": "En los cálculos realizados internamente se encuentran las siguientes subestaciones del área de influencia que superan la capacidad de diseño o están cercanas* (mayor al {umbral}%) incluso desde el caso sin proyecto, los cuales fueron realizados bajo norma IEC 60909 y método completo del DIgSILENT Power Factory:",
+    "variables": [
+      "umbral"
+    ],
+    "datos_fuente": "cortocircuitos.jsonl → comparar calculados vs capacidad_ka para SE del área",
+    "frecuencia_historica": 300,
+    "notas": "",
+    "variantes": [
+      "...que superan la capacidad de diseño incluso desde el caso sin proyecto...",
+      "...que superan la capacidad de diseño o están cercanas* (mayor al 97%)...",
+      "...que superan la capacidad de diseño o están cercanas* (mayor al 98%)..."
+    ]
+  },
+  {
+    "id": "P031",
+    "seccion": "1.2",
+    "categoria": "CORTOCIRCUITO",
+    "subcategoria": "aporte_proyecto_cc",
+    "trigger": "Cuando ISA reporta el mayor aporte del proyecto al cortocircuito",
+    "plantilla": "Teniendo en cuenta el cálculo con la norma IEC 60909 2016, se evidencia que el mayor aporte por parte del proyecto {alternativa} es para fallas en la subestación {nombre_se} {kv} kV cuyo nivel de cortocircuito alcanza el {pct_capacidad}% de la capacidad de interrupción{incluye_proyecto}. Cabe resaltar la importancia de conocer el aporte real del proyecto y todas las demás FERNC del sistema.",
+    "variables": [
+      "alternativa",
+      "nombre_se",
+      "kv",
+      "pct_capacidad",
+      "incluye_proyecto"
+    ],
+    "datos_fuente": "cortocircuitos.jsonl + datos de sensibilidad del PowerFactory",
+    "frecuencia_historica": 200,
+    "notas": ""
+  },
+  {
+    "id": "P032",
+    "seccion": "1.2",
+    "categoria": "CORTOCIRCUITO",
+    "subcategoria": "metodo_completo_ok",
+    "trigger": "Cuando con el método completo no se evidencia superación de capacidad",
+    "plantilla": "De otra parte, al considerar el método completo, no se evidencia que {contexto_se} supere su capacidad de cortocircuito incluso con el aporte del proyecto{complemento}.",
+    "variables": [
+      "contexto_se",
+      "complemento"
+    ],
+    "datos_fuente": "cortocircuitos.jsonl → valores método Completo",
+    "frecuencia_historica": 80,
+    "notas": ""
+  },
+  {
+    "id": "P033",
+    "seccion": "1.2",
+    "categoria": "ESTADO_ESTACIONARIO",
+    "subcategoria": "sobrecarga_linea",
+    "trigger": "Cuando ISA identifica sobrecarga de una línea con participación del proyecto",
+    "plantilla": "Sobrecarga de la línea {nombre_linea} {kv} kV {condicion}. El porcentaje de participación del proyecto sobre esta restricción es del {pct_participacion}% de la potencia que se despache.",
+    "variables": [
+      "nombre_linea",
+      "kv",
+      "condicion",
+      "pct_participacion"
+    ],
+    "datos_fuente": "restricciones.jsonl → restricciones activas del área + análisis propios PowerFactory",
+    "frecuencia_historica": 600,
+    "notas": ""
+  },
+  {
+    "id": "P034",
+    "seccion": "1.2",
+    "categoria": "ESTADO_ESTACIONARIO",
+    "subcategoria": "sobrecarga_transformador",
+    "trigger": "Cuando ISA identifica sobrecarga de un transformador con participación del proyecto",
+    "plantilla": "Sobrecarga en la transformación de {nombre_trafo} {mva} MVA {kv_alta}/{kv_baja} kV {condicion} (porcentaje de participación del proyecto del {pct_participacion}%).",
+    "variables": [
+      "nombre_trafo",
+      "mva",
+      "kv_alta",
+      "kv_baja",
+      "condicion",
+      "pct_participacion"
+    ],
+    "datos_fuente": "restricciones.jsonl + análisis propios PowerFactory",
+    "frecuencia_historica": 400,
+    "notas": ""
+  },
+  {
+    "id": "P035",
+    "seccion": "1.2",
+    "categoria": "ESTADO_ESTACIONARIO",
+    "subcategoria": "escenario_critico_despacho",
+    "trigger": "Cuando ISA describe el escenario de despacho crítico encontrado",
+    "plantilla": "En análisis realizados para la conexión del proyecto en la subestación {nombre_se} {kv} kV, en demanda {periodo} del año {ano} y el horizonte de análisis, se encuentra que en la mayoría de los escenarios de generación se tiene una adecuada operación del sistema. Sin embargo, bajo algunos despachos críticos, se evidencian restricciones que son afectadas por la conexión del Proyecto.",
+    "variables": [
+      "nombre_se",
+      "kv",
+      "periodo",
+      "ano"
+    ],
+    "datos_fuente": "Análisis propios PowerFactory con escenarios del IPOEMP",
+    "frecuencia_historica": 600,
+    "notas": ""
+  },
+  {
+    "id": "P036",
+    "seccion": "1.2",
+    "categoria": "ESTADO_ESTACIONARIO",
+    "subcategoria": "sin_restricciones",
+    "trigger": "Cuando ISA no encuentra restricciones afectadas por el proyecto",
+    "plantilla": "En análisis realizados para la conexión del proyecto en la subestación {nombre_se} {kv} kV, en {periodo} del año {ano} y el horizonte de análisis, no se encuentra algún escenario donde se identifiquen restricciones que se afecten por la conexión del Proyecto. En el escenario más crítico evidenciado, {descripcion_escenario}, la cargabilidad máxima de los elementos del área de influencia no supera {pct_max}%.",
+    "variables": [
+      "nombre_se",
+      "kv",
+      "periodo",
+      "ano",
+      "descripcion_escenario",
+      "pct_max"
+    ],
+    "datos_fuente": "Análisis propios PowerFactory",
+    "frecuencia_historica": 200,
+    "notas": ""
+  },
+  {
+    "id": "P037",
+    "seccion": "1.2",
+    "categoria": "CORTOCIRCUITO",
+    "subcategoria": "metricas_scr_isa",
+    "trigger": "Cuando ISA reporta las métricas SCR/CSCR/WSCR encontradas en análisis internos",
+    "plantilla": "En cuanto a las métricas de cortocircuito, se resalta que el {valor_contexto} encontrado en el estudio de conexión es de {valor_estudio}. De análisis internos, en un escenario con bajo nivel de cortocircuito, entre los valores de SCR, CSCR y WSCR encontrados en {nombre_se} {kv} kV, el más bajo es del orden de {valor_isa}. Es importante tener en cuenta esta relación de cortocircuito para el diseño de detalle del control de tensión del Proyecto.",
+    "variables": [
+      "valor_contexto",
+      "valor_estudio",
+      "nombre_se",
+      "kv",
+      "valor_isa"
+    ],
+    "datos_fuente": "cortocircuitos.jsonl + datos de sensibilidad PowerFactory (escenario mínimo CC)",
+    "frecuencia_historica": 300,
+    "notas": ""
+  },
+  {
+    "id": "P038",
+    "seccion": "1.2",
+    "categoria": "ESTADO_ESTACIONARIO",
+    "subcategoria": "caveat_probabilidad",
+    "trigger": "Cuando ISA aclara que los escenarios críticos son de baja probabilidad",
+    "plantilla": "Cabe resaltar que para evidenciar los escenarios donde se identifican las restricciones nombradas anteriormente, tendría que coincidir al máximo de su capacidad, gran cantidad de generación solar, térmica e hidráulica concentrada y que haya baja generación en subestaciones que ayudan a estas restricciones, lo cual puede ser de muy baja probabilidad.",
+    "variables": [],
+    "datos_fuente": "Texto semi-fijo — se incluye después de reportar restricciones con baja participación del proyecto",
+    "frecuencia_historica": 120,
+    "notas": ""
+  },
+  {
+    "id": "P039",
+    "seccion": "1.2",
+    "categoria": "HEADER",
+    "subcategoria": "cabecera_alternativa",
+    "trigger": "Cuando se separan los comentarios por alternativa de conexión",
+    "plantilla": "Conexión a {nombre_se} {kv} kV (Alternativa {num_alt})",
+    "variables": [
+      "nombre_se",
+      "kv",
+      "num_alt"
+    ],
+    "datos_fuente": "Datos del estudio",
+    "frecuencia_historica": 100,
+    "notas": ""
+  },
+  {
+    "id": "P040",
+    "seccion": "1.2",
+    "categoria": "DISCLAIMER",
+    "subcategoria": "emision_individual",
+    "trigger": "SIEMPRE — disclaimer de emisión individual sin simultaneidad",
+    "plantilla": "Los comentarios de ISA INTERCOLOMBIA se emiten de manera individual para el {tipo_proyecto} {nombre_proyecto} {potencia} MW conectado a {subestacion} {kv} kV y no se considera simultaneidad con otras solicitudes de capacidad de transporte de proyectos de generación que se ingresen a la ventanilla única de la UPME.",
+    "variables": [
+      "tipo_proyecto",
+      "nombre_proyecto",
+      "potencia",
+      "subestacion",
+      "kv"
+    ],
+    "datos_fuente": "Datos del proyecto — plantilla con variables",
+    "frecuencia_historica": 326,
+    "notas": ""
+  },
+  {
+    "id": "P041",
+    "seccion": "1.2",
+    "categoria": "CIERRE",
+    "subcategoria": "sin_comentarios_forma",
+    "trigger": "SIEMPRE — cierre cuando ISA no tiene comentarios sobre la forma de los documentos",
+    "plantilla": "Finalmente, se informa que no se emitieron comentarios de forma a los documentos, ni sobre los resultados de pérdidas eléctricas, ni de la valoración económica presentada en el estudio de conexión del {tipo_proyecto} {nombre_proyecto} de {potencia} MW.",
+    "variables": [
+      "tipo_proyecto",
+      "nombre_proyecto",
+      "potencia"
+    ],
+    "datos_fuente": "Datos del proyecto",
+    "frecuencia_historica": 200,
+    "notas": ""
+  },
+  {
+    "id": "P042",
+    "seccion": "1.2",
+    "categoria": "ESTADO_ESTACIONARIO",
+    "subcategoria": "limite_exportacion_no_sobrecarga",
+    "trigger": "Cuando las sobrecargas no se presentan al considerar el límite de exportación de XM",
+    "plantilla": "Sin embargo, considerando la limitante de {tipo_limite} definida por XM en el {fuente_xm} para el área {area} de {limite} MW, no se evidencia cargabilidad en las mencionadas líneas y transformación que sobrepasen su capacidad de emergencia.",
+    "variables": [
+      "tipo_limite",
+      "fuente_xm",
+      "area",
+      "limite"
+    ],
+    "datos_fuente": "restricciones.jsonl → limites de importación/exportación",
+    "frecuencia_historica": 34,
+    "notas": ""
+  },
+  {
+    "id": "P043",
+    "seccion": "aclaracion",
+    "categoria": "METODOLOGIA",
+    "subcategoria": "info_modelo_electrico",
+    "trigger": "SIEMPRE — fuente del modelo eléctrico usado por ISA",
+    "plantilla": "Los análisis eléctricos realizados internamente consideran la información del modelo eléctrico del SIN publicado por XM para los análisis eléctricos de largo plazo del {semestre} semestre de {ano_modelo}, el Plan de Expansión de {tipo_plan} {anos_plan}, la proyección de la demanda de energía eléctrica, potencia máxima y gas natural publicada por la UPME en {mes_upme} de {ano_upme}.",
+    "variables": [
+      "semestre",
+      "ano_modelo",
+      "tipo_plan",
+      "anos_plan",
+      "mes_upme",
+      "ano_upme"
+    ],
+    "datos_fuente": "Datos del modelo eléctrico usado — se actualiza cada semestre",
+    "frecuencia_historica": 800,
+    "notas": "",
+    "variantes": [
+      "...primer semestre de 2022, el Plan de Expansión de Referencia Generación – Transmisión 2020 – 2034...",
+      "...primer semestre de 2023, el Plan de Expansión de Referencia Generación – Transmisión 2022 – 2036...",
+      "...primer semestre de 2024, el Plan de Expansión de Transmisión 2022 – 2036...",
+      "...primer semestre de 2025, los proyectos de expansión definidos por la UPME hasta el Plan de Expansión de Transmisión 2024 – 2038..."
+    ]
+  },
+  {
+    "id": "P044",
+    "seccion": "aclaracion",
+    "categoria": "PROYECTOS",
+    "subcategoria": "proyectos_considerados",
+    "trigger": "SIEMPRE — lista de proyectos específicos considerados en los análisis",
+    "plantilla": "Específicamente se consideran los proyectos de generación {lista_proyectos} a conectarse en la subestación {subestacion} {kv} kV. También se consideran el resto de los proyectos aprobados a conectarse en el área {area}, los cuales tienen impacto directo en las congestiones analizadas.",
+    "variables": [
+      "lista_proyectos",
+      "subestacion",
+      "kv",
+      "area"
+    ],
+    "datos_fuente": "proyectos.jsonl + datos de la UPME sobre proyectos aprobados por subestación",
+    "frecuencia_historica": 400,
+    "notas": ""
+  },
+  {
+    "id": "P045",
+    "seccion": "aclaracion",
+    "categoria": "VIABILIDAD_FISICA",
+    "subcategoria": "retie_codigo_conexion",
+    "trigger": "SIEMPRE — cumplimiento RETIE y código de conexión",
+    "plantilla": "El esquema de control y protecciones que se implemente debe cumplir con lo establecido en el Reglamento Técnico de Instalaciones Eléctricas (RETIE) y el Código de Conexión.",
+    "variables": [],
+    "datos_fuente": "Texto fijo",
+    "frecuencia_historica": 32,
+    "notas": ""
+  },
+  {
+    "id": "P046",
+    "seccion": "aclaracion",
+    "categoria": "VIABILIDAD_FISICA",
+    "subcategoria": "quedamos_atentos",
+    "trigger": "SIEMPRE — cierre formal del concepto",
+    "plantilla": "Quedamos atentos para responder cualquier inquietud sobre el particular.",
+    "variables": [],
+    "datos_fuente": "Texto fijo",
+    "frecuencia_historica": 32,
+    "notas": ""
+  },
+  {
+    "id": "P047",
+    "seccion": "aclaracion",
+    "categoria": "VIABILIDAD_FISICA",
+    "subcategoria": "servicios_auxiliares",
+    "trigger": "Cuando la subestación no tiene disponibilidad de servicios auxiliares",
+    "plantilla": "No se garantiza disponibilidad de servicios auxiliares remanentes, por lo tanto, el promotor deberá considerar alimentaciones independientes para sustentar las bahías de su proyecto.",
+    "variables": [],
+    "datos_fuente": "Verificar disponibilidad de servicios auxiliares en la subestación",
+    "frecuencia_historica": 30,
+    "notas": ""
+  },
+  {
+    "id": "P048",
+    "seccion": "aclaracion",
+    "categoria": "VIABILIDAD_FISICA",
+    "subcategoria": "caseta_control",
+    "trigger": "Cuando la subestación no tiene disponibilidad de espacios para tableros de control",
+    "plantilla": "Debe considerarse la construcción de una caseta para albergar los sistemas de control y protección nuevos, correspondientes al alcance del proyecto, incluyendo el tablero de control y protección. No existe disponibilidad actual en la subestación, para conexión de nuevos proyectos.",
+    "variables": [],
+    "datos_fuente": "Verificar disponibilidad de espacios en la sala de control de la subestación",
+    "frecuencia_historica": 18,
+    "notas": ""
+  },
+  {
+    "id": "P049",
+    "seccion": "aclaracion",
+    "categoria": "VIABILIDAD_FISICA",
+    "subcategoria": "permisos_ambientales",
+    "trigger": "SIEMPRE — recordatorio de permisos",
+    "plantilla": "Para la ejecución del proyecto, el promotor deberá considerar todos los permisos ambientales, sociales y prediales que puedan requerirse, incluyendo el trámite de licenciamiento ambiental de las obras que pudiesen desarrollarse en razón del proyecto al interior de la subestación.",
+    "variables": [],
+    "datos_fuente": "Texto fijo",
+    "frecuencia_historica": 16,
+    "notas": ""
+  },
+  {
+    "id": "P050",
+    "seccion": "aclaracion",
+    "categoria": "VIABILIDAD_FISICA",
+    "subcategoria": "crecimiento_armonico",
+    "trigger": "SIEMPRE — filosofía de crecimiento armónico",
+    "plantilla": "En caso de que el proyecto resulte aprobado, las obras a realizar deberán propender por el crecimiento armónico de la subestación manteniendo la filosofía de operación existente y los niveles de confiabilidad y seguridad actuales.",
+    "variables": [],
+    "datos_fuente": "Texto fijo",
+    "frecuencia_historica": 10,
+    "notas": ""
+  },
+  {
+    "id": "P051",
+    "seccion": "aclaracion",
+    "categoria": "VIABILIDAD_FISICA",
+    "subcategoria": "trazado_linea_no_conocido",
+    "trigger": "Cuando no se conoce el trazado de la futura línea de conexión",
+    "plantilla": "En este concepto de viabilidad física no se conoce el trazado de la futura línea de conexión, en ninguna de las alternativas, por lo tanto, no se ha revisado ni se incluyen las posibles implicaciones, afectaciones o interferencias con la infraestructura existente alrededor de la subestación. Dicha validación deberá realizarse en la etapa de ingeniería de detalle.",
+    "variables": [],
+    "datos_fuente": "Texto semi-fijo — incluir cuando no hay información del trazado de la línea",
+    "frecuencia_historica": 24,
+    "notas": ""
+  },
+  {
+    "id": "P052",
+    "seccion": "aclaracion",
+    "categoria": "VIABILIDAD_FISICA",
+    "subcategoria": "reconocimiento_costos_isa",
+    "trigger": "Cuando el proyecto usaría infraestructura previamente construida por ISA",
+    "plantilla": "En caso de emplear infraestructura previamente construida por ISA y terrenos adecuados, dichos costos deberán reconocerse a {empresa}.",
+    "variables": [
+      "empresa"
+    ],
+    "datos_fuente": "Verificar si el proyecto usaría infraestructura existente de ISA o TRANSELCA",
+    "frecuencia_historica": 10,
+    "notas": "",
+    "variantes": [
+      "...dichos costos deberán reconocerse a TRANSELCA.",
+      "...dichos costos deberán reconocerse a ISA TRANSELCA o terceros.",
+      "...dichos costos deberán reconocerse a TRANSELCA o terceros."
+    ]
+  },
+  {
+    "id": "P053",
+    "seccion": "aclaracion",
+    "categoria": "VIABILIDAD_FISICA",
+    "subcategoria": "sujeto_proyectos_previos",
+    "trigger": "Cuando hay proyectos con compromisos previos que deben materializarse primero",
+    "plantilla": "En caso de que el proyecto resulte aprobado, su desarrollo está sujeto al desarrollo de proyectos con compromisos previos, en los tiempos previstos en los cronogramas establecidos y reportados a la UPME.",
+    "variables": [],
+    "datos_fuente": "Incluir cuando existen otros proyectos aprobados en la misma subestación con compromisos previos",
+    "frecuencia_historica": 10,
+    "notas": ""
+  },
+  {
+    "id": "P054",
+    "seccion": "aclaracion",
+    "categoria": "VIABILIDAD_FISICA",
+    "subcategoria": "una_bahia",
+    "trigger": "Cuando el proyecto solo necesita una bahía de conexión",
+    "plantilla": "Se entiende que el proyecto requiere únicamente el uso de una (1) bahía de conexión.",
+    "variables": [],
+    "datos_fuente": "Verificar cuántas bahías necesita el proyecto",
+    "frecuencia_historica": 10,
+    "notas": ""
+  }
+]
